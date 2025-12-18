@@ -1,6 +1,5 @@
 // Authentication context (demo).
 // Manages a very simple client-side auth state and provides `login`/`logout` helpers.
-// NOTE: This is for demo purposes only — replace with secure auth flow in production.
 import React, { createContext, useState, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 

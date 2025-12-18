@@ -1,4 +1,3 @@
-// Blog post page: reads `:id` from route and displays the matching sample post.
 import React from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { samplePosts } from './BlogList'
@@ -36,3 +35,7 @@ export default function BlogPost() {
     </div>
   )
 }
+// -----------------------------
+// Page d'article de blog : affiche un article selon l'id dans l'URL.
+// Les données proviennent de BlogList (exemple local).
+// -----------------------------

@@ -1,13 +1,10 @@
-// Project detail page (demo).
-// In a real application you would fetch the project by id from an API.
 import React from 'react'
 import { useParams, Link } from 'react-router-dom'
 
-// For demo we re-declare sample data. In real app fetch by id from API.
 const sample = [
   { id: '1', title: 'Site Web de Parc Zoologique', short: 'Site vitrine pour un parc zoologique', category: 'Web', details: 'Site construit avec HTML5 et CSS3', tech: ['HTML5/CSS3','PHP/MySQL','PHP/JavaScript','Bootstrap 5','jQuery'], images: [], links: { repo: 'https://github.com/Hakim277353/Zafari' } },
-  { id: '2', title: 'Chore-Tracker', short: 'Application de gestion des corvées', category: 'Web', details: 'CRUD localStorage', tech: ['React','LocalStorage'], images: [], links: { repo: 'https://github.com/Hakim277353/Chore-Tracker' } },
-  { id: '3', title: 'Portfolio Vitrine', short: 'Présentation de projets', category: 'Design', details: 'Portfolio responsive', tech: ['HTML','CSS'], images: [], links: { demo:'#' } }
+  { id: '2', title: 'carnet de contact', short: 'Application de gestion des contact', category: 'Application', tech: ['Flutter'], images: [], links: { repo: 'https://github.com/Hakim277353/flutter_app' } },
+  { id: '3', title: 'Portfolio Vitrine', short: 'Présentation de projets', category: 'Design', details: 'Portfolio responsive', tech: ['React'], images: [], links: { demo:'#' } }
 ]
 
 export default function ProjectDetail(){
@@ -30,3 +27,7 @@ export default function ProjectDetail(){
     </div>
   )
 }
+
+// -----------------------------
+// Page de détail d'un projet : affiche les infos d'un projet selon l'id dans l'URL.
+// -----------------------------

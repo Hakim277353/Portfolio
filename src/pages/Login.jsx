@@ -1,5 +1,3 @@
-// Login page (demo-only).
-// Very simple client-side check. Replace with real auth flow for production.
 import React, { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 
@@ -23,7 +21,7 @@ export default function Login(){
     e.preventDefault()
     // authentification simple côté client
     // Seuls ces identifiants sont autorisés
-    const allowedEmail = 'almiahakim2403@gmail.com'
+    const allowedEmail = 'almiahakim@gmail.com'
     const allowedPassword = '277353'
     // Clear previous errors
     setError('')
@@ -51,7 +49,10 @@ export default function Login(){
       setError('Email ou mot de passe incorrect.')
     }
   }
-
+// -----------------------------
+// Page de connexion : formulaire d'authentification simple (démonstration)
+// Vérifie l'email et le mot de passe côté client, puis utilise le contexte Auth.
+// -----------------------------
   return (
     <div className="container">
       <div className="card" style={{maxWidth:650,margin:'60px auto',padding:'32px'}}>

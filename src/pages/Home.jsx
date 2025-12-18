@@ -4,6 +4,10 @@ import { useAuth } from '../context/AuthContext'
 
 export default function Home(){
   const { user } = useAuth()
+// -----------------------------
+// Page d'accueil : affiche une carte de profil avec les infos de l'utilisateur connecté.
+// Utilise le contexte Auth pour récupérer l'utilisateur.
+// -----------------------------
   return (
     <div className="container">
       <div className="card" style={{display:'flex',gap:16,alignItems:'center'}}>

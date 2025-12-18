@@ -1,5 +1,3 @@
-// Blog list page with sample posts.
-// Exports `samplePosts` for use by BlogPost route.
 import React from 'react'
 import { Link } from 'react-router-dom'
 
@@ -58,6 +56,10 @@ const samplePosts = [
       .dark-theme {
         --primary-color: #818cf8;
         --text-color: #f3f4f6;
+// -----------------------------
+// Page liste de blog : affiche une liste d'articles de blog d'exemple.
+// Exporte samplePosts pour être utilisé dans BlogPost.
+// -----------------------------
       }
       \`\`\`
     `

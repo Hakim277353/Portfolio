@@ -1,8 +1,12 @@
-// Projects page: holds sample projects, search and category filters.
-// Maps each project to a `ProjectCard` component.
 import React, { useState, useMemo } from 'react'
 import ProjectCard from '../components/ProjectCard'
 
+// -----------------------------
+// Page Projects : affiche la liste des projets avec filtres et recherche.
+// Chaque projet est affiché via le composant ProjectCard.
+// -----------------------------
+
+// Données de projets en exemple (normalement récupérées via une API)
 const initialProjects = [
   { 
     id: '1', 
@@ -16,13 +20,13 @@ const initialProjects = [
   },
   { 
     id: '2', 
-    title: 'Chore-Tracker', 
-    short: 'Application de gestion des corvées', 
-    category: 'Web', 
+    title: 'Carnet de contact', 
+    short: 'Application de gestion des Contact', 
+    category: 'Application', 
     details: 'CRUD localStorage', 
-    tech: ['React','LocalStorage'], 
+    tech: ['React'], 
     images: [], 
-    links: { repo: 'https://github.com/Hakim277353/Chore-Tracker' }
+    links: { repo: 'https://github.com/Hakim277353/flutter_app' }
   },
   { 
     id: '3', 
@@ -30,38 +34,32 @@ const initialProjects = [
     short: 'Présentation de projets', 
     category: 'Design', 
     details: 'Portfolio responsive', 
-    tech: ['HTML','CSS'], 
+    tech: ['React','Vite'], 
     images: [], 
     links: { demo: 'https://portfolio-demo.com' } 
   }
 ]
 
 export default function Projects(){
-  // Projects state: here we keep a local copy of sample projects.
-  // In a real app this would come from an API call (useEffect + fetch).
+  // État local des projets
   const [projects] = useState(initialProjects)
 
-  // UI state for filters
-  // `categoryFilter` stores the selected category (or 'All').
+  // État pour le filtre de catégorie ("All" = toutes les catégories)
   const [categoryFilter, setCategoryFilter] = useState('All')
-  // `searchQuery` stores the free-text search input.
+  // État pour la recherche texte libre
   const [searchQuery, setSearchQuery] = useState('')
 
+  // Liste des catégories disponibles (calculée dynamiquement)
   const categories = useMemo(() => {
-    // Build a categories list from the initial projects and add an 'All' option.
-    // useMemo avoids recomputing on every render.
     return ['All', ...Array.from(new Set(initialProjects.map(p => p.category)))]
   }, [])
 
   const filteredProjects = useMemo(() => {
-    // Apply category filter and search query.
-    // - If a category is selected (not 'All'), only keep matching projects.
-    // - If a search query is present, check title, short, details and tech array for matches.
-    // The filter function returns true to keep the project.
+    // Si une catégorie est sélectionnée, on ne garde que les projets correspondants
+    // Si une recherche est saisie, on filtre aussi sur le titre, la description, etc.
     return projects
       .filter(p => {
         if (categoryFilter !== 'All' && p.category !== categoryFilter) return false
-
         if (searchQuery) {
           const query = searchQuery.toLowerCase()
           return (
@@ -71,7 +69,6 @@ export default function Projects(){
             p.tech.some(t => t.toLowerCase().includes(query))
           )
         }
-
         return true
       })
   }, [projects, categoryFilter, searchQuery])

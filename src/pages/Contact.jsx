@@ -1,5 +1,3 @@
-// Contact page with a simple controlled form.
-// Currently the submit is simulated (logs to console). Replace with API call when backend is available.
 import React, { useState } from 'react'
 
 export default function Contact(){
@@ -43,3 +41,8 @@ export default function Contact(){
     </div>
   )
 }
+
+// -----------------------------
+// Page Contact : formulaire contrôlé pour envoyer un message (simulation, pas d'envoi réel)
+// Affiche un message de confirmation après soumission.
+// -----------------------------
